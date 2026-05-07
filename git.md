@@ -52,13 +52,24 @@
 
 
 
+![img](https://www.runoob.com/wp-content/uploads/2015/02/git-workflow-runoob-1770781044589.svg)
+
+
+
+```bash
+#git checkout 命令用于在不同的分支之间切换、恢复文件、创建新分支等操作。
+git checkout -b new-feature-name
+```
 
 
 
 
 
 
----
+
+
+
+
 
 ## 第一阶段：项目启动（拉取代码、环境准备）
 
@@ -74,6 +85,7 @@ git add .  #工作区添加到暂存区
 git commit -m "chore: initial project scaffold"   #暂存区提交本地仓库
 #执行绑：git remote add origin git@github.com:yourname/weed-detection.git
 git remote add origin <仓库地址> 
+git remote add main <>
 git push -u origin main  #本地仓库推送远程仓库
 ```
  `git init` 后第一件事是创建 `.gitignore`（排除 `.pyc`、`__pycache__`、`.vscode`、模型权重文件等）。
@@ -94,17 +106,36 @@ feature/C ───正在开发中，还没合──────  （你的分�
 
 
 
+推送新项目
 
+```bash
+git init
+git add README.md #
+git commit -m "first commit"
+git branch -M main
+git remote add origin 仓库地址 #https://github.com/Yinlei-sq/studyGit.git
+git push -u origin main	
+```
+
+
+
+推送现有仓库
+
+```bash
+git remote add origin 仓库地址 #https://github.com/Yinlei-sq/studyGit.git
+git branch -M main
+git push -u origin main
+```
 
 
 
 ### 2. 了解分支策略
 - 查看当前有哪些分支：`git branch -a`
-- 确认主分支和开发分支：通常 `main`/`master` 是线上代码，`dev`/`develop` 是开发集成分支。
+- 确认主分支和开发分支：通常 `main` 是线上代码，`dev` 是开发集成分支。
 
 ---
 
-## 第二阶段：日常开发（你最常操作的环节）
+## 第二阶段：日常开发
 
 ### 3. 创建功能分支
 ```bash
